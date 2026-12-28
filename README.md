@@ -1,6 +1,13 @@
-# Provativa: página "Em breve"
+# Provativa: site principal
 
-Site estático (HTML, logo e favicon) servido por nginx em um contêiner Docker.
+Página de apresentação de provativa.com.br, com os botões que levam ao cadastro e à entrada em
+app.provativa.com.br. O sistema fica em outro repositório, `provativa`.
+
+Quando uma etapa entrar no ar, atualize em `index.html` a lista "Da turma ao resultado" (use
+`class="estado ativo"` e "Disponível") e as respostas em "Dúvidas". Os arquivos de `assets/` ficam
+30 dias em cache: ao trocar um deles, mude também o nome.
+
+Site estático (HTML, imagens e fontes, sem JavaScript) servido por nginx em um contêiner Docker.
 
 ## Subir pelo Dokploy
 
