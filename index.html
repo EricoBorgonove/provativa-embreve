@@ -3,81 +3,259 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101E32">
-  <meta name="description" content="Provativa — Avaliação inteligente, ensino eficiente. Em breve estaremos no ar.">
-  <title>Provativa | Em breve</title>
+  <meta name="theme-color" content="#36D9AE">
+  <title>Provativa | Crie, aplique e corrija provas</title>
+  <meta name="description" content="Plataforma para professores montarem provas objetivas, imprimirem modelos embaralhados e corrigirem as folhas de respostas. O cadastro está aberto.">
+  <link rel="canonical" href="https://provativa.com.br/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://provativa.com.br/">
+  <meta property="og:title" content="Provativa: crie, aplique e corrija provas">
+  <meta property="og:description" content="Modelos embaralhados, folha de respostas e correção no mesmo lugar. O cadastro está aberto.">
+  <meta property="og:image" content="https://provativa.com.br/assets/compartilhar.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/marca.svg">
   <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preload" href="assets/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <style>
-    :root {
-      --azul: #101E32;
-      --verde: #36D9AE;
-      --verde-escuro: #167C65;
-      --cinza: #64748B;
+    @font-face { font-family: Manrope; src: url(assets/manrope-latin-wght-normal.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
+    @font-face { font-family: Inter; src: url(assets/inter-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+    :root { --tinta: #101E32; --menta: #36D9AE; --verde: #167C65; --cinza: #526077; --linha: #d5dde7; }
+    * { box-sizing: border-box; min-width: 0; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #fff; color: var(--tinta); font: 17px/1.6 Inter, system-ui, sans-serif; overflow-x: clip; }
+    h1, h2, h3, p, ol, ul, dl, dd { margin: 0; padding: 0; }
+    ol, ul { list-style: none; }
+    img { display: block; max-width: 100%; height: auto; }
+    h1, h2, h3 { font-family: Manrope, system-ui, sans-serif; font-weight: 800; letter-spacing: -.03em; text-wrap: balance; }
+    h1 { font-size: clamp(2.5rem, 5.4vw, 4.25rem); line-height: 1.04; }
+    h2 { font-size: clamp(1.85rem, 3.4vw, 2.75rem); line-height: 1.1; }
+    h3 { font-size: 1.25rem; line-height: 1.3; letter-spacing: -.015em; }
+    a { color: inherit; text-underline-offset: 4px; }
+    :focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; border-radius: 4px; }
+    .escuro :focus-visible { outline-color: #fff; }
+
+    .faixa { padding: clamp(56px, 8vw, 112px) max(5vw, 20px); }
+    .faixa > *, .topo > *, .abertura > * { max-width: 1180px; margin-inline: auto; }
+    .escuro { background: var(--tinta); color: #fff; }
+    .menta { background: var(--menta); }
+    .texto { margin-top: 18px; padding-right: max(0px, 100% - 34em); color: var(--cinza); }
+    .escuro .texto { color: #c3ccd9; }
+
+    .botao { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; border-radius: 10px; background: var(--tinta); color: #fff; font-weight: 650; text-decoration: none; }
+    .botao:hover { background: #22344f; }
+    .escuro .botao { background: var(--menta); color: var(--tinta); }
+    .escuro .botao:hover { background: #6be6c6; }
+    .botao.menor { min-height: 44px; padding: 0 18px; font-size: 16px; }
+    .link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+
+    .topo { padding: 16px max(5vw, 20px); }
+    .topo > div { display: flex; align-items: center; gap: 28px; }
+    .marca { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-right: auto; font: 800 1.5rem/1 Manrope, system-ui, sans-serif; letter-spacing: -.04em; text-decoration: none; }
+    .marca svg { width: 30px; height: 32px; }
+    .topo nav { display: flex; gap: 28px; }
+    .topo nav a, .topo .entrar { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 550; text-decoration: none; }
+    .topo a:not(.botao):not(.marca):hover { text-decoration: underline; }
+
+    .abertura { padding: clamp(32px, 5vw, 72px) max(5vw, 20px) 0; overflow: clip; }
+    .abertura > div { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
+    .abertura .conteudo { padding-block: clamp(0px, 4vw, 56px) clamp(48px, 7vw, 104px); }
+    .abertura p { max-width: 31em; margin-top: 24px; font-size: 1.125rem; }
+    .acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; margin-top: 32px; }
+    .abertura .nota { margin-top: 20px; font-size: 1rem; }
+    .folha { height: clamp(440px, 50vw, 640px); }
+    .folha img { width: 112%; max-width: none; transform: rotate(-4deg); transform-origin: 30% 0; border-radius: 4px; box-shadow: 0 2px 0 #1b9d7d, 0 26px 44px -14px rgb(16 30 50 / .42); }
+
+    .etapas { margin-top: clamp(36px, 5vw, 60px); border-top: 2px solid var(--tinta); }
+    .etapas li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) 9.5em; gap: 8px 32px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid var(--linha); }
+    .etapas h3 { font-size: 1.4rem; }
+    .etapas p { color: var(--cinza); }
+    .estado { justify-self: end; font-size: 15px; font-weight: 650; white-space: nowrap; color: var(--cinza); }
+    .estado.ativo { padding: 3px 12px; border-radius: 6px; background: var(--menta); color: var(--tinta); }
+
+    .modelos > div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(36px, 5vw, 72px); align-items: center; }
+    .papeis { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .papel { padding: 22px 24px 26px; background: #fff; color: #111; border-radius: 4px; font: 16px/1.45 Arial, Helvetica, sans-serif; }
+    .papel:last-child { margin-top: 44px; margin-bottom: -44px; }
+    .papel .modelo { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1.5px solid #111; font-size: 15px; }
+    .papel .modelo b { font-size: 1.75rem; line-height: 1; }
+    .papel ol { margin-top: 12px; }
+    .papel li { display: flex; gap: 9px; margin-inline: -8px; padding: 4px 8px; border-radius: 4px; }
+    .papel li b { flex: none; width: 1.3em; }
+    .papel .certa { background: var(--menta); }
+
+    .perfis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 56px); margin-top: clamp(36px, 5vw, 60px); }
+    .perfis li { display: flex; flex-direction: column; padding-top: 20px; border-top: 2px solid var(--tinta); }
+    .perfis h3 { font-size: 1.5rem; }
+    .perfis p { margin: 12px 0 14px; color: var(--cinza); }
+    .perfis a { margin-top: auto; color: var(--verde); }
+
+    .duvidas > div { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 28px clamp(36px, 5vw, 72px); }
+    details { border-bottom: 1px solid var(--linha); }
+    details:first-child { border-top: 1px solid var(--linha); }
+    summary { display: flex; justify-content: space-between; gap: 20px; padding: 18px 0; font-weight: 650; cursor: pointer; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; flex: none; font-size: 1.5rem; line-height: 1.1; font-weight: 400; }
+    details[open] summary::after { content: "\2212"; }
+    details p { padding: 0 40px 22px 0; color: var(--cinza); }
+
+    .final > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px 48px; }
+    .final p { margin-top: 12px; }
+    .final .acoes { margin: 0; }
+    footer { padding: 32px max(5vw, 20px); font-size: 16px; }
+    footer > div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px; max-width: 1180px; margin: auto; }
+    footer a:not(.marca) { display: inline-flex; align-items: center; min-height: 44px; }
+
+    @media (max-width: 900px) {
+      .topo nav { display: none; }
+      .modelos > div, .duvidas > div { grid-template-columns: minmax(0, 1fr); }
     }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      min-height: 100svh;
-      display: flex;
-      flex-direction: column;
-      background: #fff;
-      color: var(--azul);
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      text-align: center;
+    @media (max-width: 760px) {
+      .abertura > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+      .abertura .conteudo { padding-block: 0 40px; }
+      .folha { height: 340px; }
+      .folha img { width: 104%; }
+      .etapas li { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; }
+      .etapas p { grid-column: 1 / -1; grid-row: 2; }
+      .perfis { grid-template-columns: minmax(0, 1fr); }
     }
-    main {
-      display: grid;
-      flex: 1;
-      place-items: center;
-      padding: 48px 24px 24px;
+    @media (max-width: 560px) {
+      .topo > div { gap: 16px; }
+      .marca { font-size: 1.3rem; gap: 8px; }
+      .papeis { grid-template-columns: minmax(0, 1fr); }
+      .papel:last-child { margin-block: 0; }
+      .abertura .botao, .final .botao { width: 100%; }
+      .final .acoes { width: 100%; }
     }
-    .conteudo { width: min(100%, 600px); }
-    .logo {
-      display: block;
-      width: min(100%, 420px);
-      height: auto;
-      margin: 0 auto 30px;
-    }
-    h1 {
-      font-size: clamp(1.5rem, 4.5vw, 2.25rem);
-      font-weight: 700;
-      letter-spacing: -.035em;
-      margin: 0;
-      line-height: 1.2;
-    }
-    h1::after {
-      content: '';
-      display: block;
-      height: 4px;
-      width: 44px;
-      background: var(--verde);
-      margin: 20px auto 0;
-      border-radius: 99px;
-    }
-    footer {
-      padding: 22px 20px 30px;
-      font-size: .875rem;
-      color: var(--cinza);
-      line-height: 1.8;
-    }
-    footer p { margin: 0; }
-    a { color: var(--verde-escuro); font-weight: 600; text-underline-offset: 3px; }
-    a:hover { color: var(--azul); }
-    a:focus-visible { outline: 2px solid var(--verde-escuro); outline-offset: 4px; border-radius: 2px; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
 </head>
 <body>
-  <main>
-    <section class="conteudo" aria-labelledby="titulo">
-      <img class="logo" src="assets/logo.png" width="650" height="558"
-        alt="Provativa — Avaliação inteligente, ensino eficiente.">
-      <h1 id="titulo">Em breve estaremos no ar.</h1>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="p" viewBox="0 0 330 344">
+      <path fill="currentColor" d="M0 0H224C284 0 330 44 330 94L234 190Q219 205 199 205H87V344H0V195L55 140Q61 134 69 134H209Q231 134 231 112V97Q231 76 209 76H0Z"/>
+      <path fill="var(--v, #fff)" d="M330 122V196Q330 204 324 210L201 338Q190 349 179 338L111 270Q101 259 111 248L127 231Q138 219 150 231L188 270Z"/>
+    </symbol>
+  </svg>
+
+  <header class="topo menta">
+    <div>
+      <a class="marca" href="#inicio"><svg aria-hidden="true"><use href="#p"/></svg>provativa.</a>
+      <nav aria-label="Seções">
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#para-quem">Para quem</a>
+        <a href="#duvidas">Dúvidas</a>
+      </nav>
+      <a class="entrar" href="https://app.provativa.com.br/entrar">Entrar</a>
+      <a class="botao menor" href="https://app.provativa.com.br/cadastro">Criar conta</a>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="abertura menta">
+      <div>
+        <div class="conteudo">
+          <h1>Crie, aplique e corrija provas em um só lugar.</h1>
+          <p>A Provativa reúne o banco de questões, os modelos embaralhados, a folha de respostas e a correção. O cadastro já está aberto, e as ferramentas chegam por etapas.</p>
+          <div class="acoes">
+            <a class="botao" href="https://app.provativa.com.br/cadastro">Criar conta</a>
+            <a class="link" href="#como-funciona">Ver o que já funciona</a>
+          </div>
+          <p class="nota">Não pedimos cartão.</p>
+        </div>
+        <div class="folha">
+          <img src="assets/folha-respostas.webp" width="1100" height="1556" fetchpriority="high" alt="Exemplo da folha de respostas da Provativa, com ID do aluno, modelo da prova e alternativas marcadas à caneta.">
+        </div>
+      </div>
+    </section>
+
+    <section class="faixa" id="como-funciona">
+      <h2>Da turma ao resultado</h2>
+      <p class="texto">Este é o caminho completo de uma prova na Provativa. Quem cria a conta agora acompanha cada etapa assim que ela entra no ar.</p>
+      <ol class="etapas">
+        <li><h3>Conta e equipe</h3><p>Cadastre-se como professor ou aluno. Instituições e coordenações fazem o pedido no painel e, depois de aprovadas, convidam a equipe.</p><span class="estado ativo">Disponível</span></li>
+        <li><h3>Turmas e questões</h3><p>Traga a lista de alunos em uma planilha CSV e guarde suas questões objetivas para usar de novo.</p><span class="estado">Próxima etapa</span></li>
+        <li><h3>Prova e impressão</h3><p>Monte a prova, gere até cinco modelos embaralhados e baixe o caderno, a folha de respostas e o gabarito em PDF.</p><span class="estado">Próxima etapa</span></li>
+        <li><h3>Correção</h3><p>Envie as folhas por foto ou scan. As marcações duvidosas ficam separadas para você decidir.</p><span class="estado">Em desenvolvimento</span></li>
+        <li><h3>Resultado</h3><p>Veja o desempenho por questão, corrija um gabarito errado com recálculo das notas e libere o resultado para a turma.</p><span class="estado">Em desenvolvimento</span></li>
+      </ol>
+    </section>
+
+    <section class="faixa escuro modelos">
+      <div>
+        <div>
+          <h2>A mesma questão muda de lugar em cada modelo</h2>
+          <p class="texto">Na etapa de provas, as questões e as alternativas serão embaralhadas, e cada modelo terá o próprio gabarito. No exemplo, a resposta certa é a mesma, mas a questão 1 do modelo A virou a 30 do modelo B.</p>
+        </div>
+        <div class="papeis">
+          <div class="papel">
+            <p class="modelo">Questão 1 <span>Modelo <b>A</b></span></p>
+            <p>Qual organela é a principal responsável pela produção de ATP em células animais?</p>
+            <ol>
+              <li><b>A)</b>Ribossomo</li>
+              <li class="certa"><b>B)</b>Mitocôndria</li>
+              <li><b>C)</b>Complexo golgiense</li>
+              <li><b>D)</b>Lisossomo</li>
+              <li><b>E)</b>Retículo endoplasmático liso</li>
+            </ol>
+          </div>
+          <div class="papel">
+            <p class="modelo">Questão 30 <span>Modelo <b>B</b></span></p>
+            <p>Qual organela é a principal responsável pela produção de ATP em células animais?</p>
+            <ol>
+              <li><b>A)</b>Retículo endoplasmático liso</li>
+              <li><b>B)</b>Lisossomo</li>
+              <li><b>C)</b>Complexo golgiense</li>
+              <li class="certa"><b>D)</b>Mitocôndria</li>
+              <li><b>E)</b>Ribossomo</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faixa" id="para-quem">
+      <h2>Uma conta para cada papel</h2>
+      <ul class="perfis">
+        <li><h3>Professor</h3><p>Use por conta própria, com seu espaço pessoal, ou entre na equipe de uma instituição pelo convite que ela enviar.</p><a class="link" href="https://app.provativa.com.br/cadastro">Criar conta de professor</a></li>
+        <li><h3>Instituição ou coordenação</h3><p>Crie uma conta de professor e faça o pedido no painel. Depois da aprovação, organize as coordenações e convide os professores.</p><a class="link" href="https://app.provativa.com.br/cadastro">Criar conta e fazer o pedido</a></li>
+        <li><h3>Aluno</h3><p>Receba um ID pessoal de 8 números, o mesmo em todas as turmas, para marcar na folha de respostas.</p><a class="link" href="https://app.provativa.com.br/cadastro">Criar conta de aluno</a></li>
+      </ul>
+    </section>
+
+    <section class="faixa duvidas" id="duvidas" style="padding-top:0">
+      <div>
+        <h2>Dúvidas</h2>
+        <div>
+          <details open><summary>O que já posso fazer hoje?</summary><p>Criar sua conta, confirmar o e-mail, cadastrar uma instituição ou coordenação e convidar a equipe. A criação de provas é a próxima etapa.</p></details>
+          <details><summary>Quanto custa?</summary><p>Os planos ainda não foram definidos. Criar a conta não tem custo, e não pedimos dados de pagamento.</p></details>
+          <details><summary>Vou precisar de papel ou scanner especial?</summary><p>Não. A folha de respostas é uma página comum, pensada para impressora e xerox. A correção está sendo feita para aceitar foto do celular ou scan.</p></details>
+          <details><summary>A Provativa corrige questões discursivas?</summary><p>Ainda não. Começamos pelas questões objetivas, com até cinco alternativas.</p></details>
+          <details><summary>Não recebi o e-mail de confirmação. E agora?</summary><p>Olhe a caixa de spam. Se não estiver lá, escreva para <a href="mailto:contato@provativa.com.br">contato@provativa.com.br</a>.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="faixa menta final" style="padding-block:clamp(48px,6vw,80px)">
+      <div>
+        <div>
+          <h2>Crie sua conta na Provativa</h2>
+          <p>Você informa nome, e-mail e senha e confirma pelo link que enviamos.</p>
+        </div>
+        <div class="acoes">
+          <a class="botao" href="https://app.provativa.com.br/cadastro">Criar conta</a>
+          <a class="link" href="https://app.provativa.com.br/entrar">Já tenho conta</a>
+        </div>
+      </div>
     </section>
   </main>
-  <footer>
-    <p>Contato: <a href="mailto:contato@provativa.com.br">contato@provativa.com.br</a></p>
-    <p>Desenvolvido por <a href="https://borgonove.tech" target="_blank" rel="noopener noreferrer">borgonove.tech</a></p>
+
+  <footer class="escuro">
+    <div>
+      <a class="marca" href="#inicio" style="--v:#36D9AE"><svg aria-hidden="true"><use href="#p"/></svg>provativa.</a>
+      <a href="mailto:contato@provativa.com.br">contato@provativa.com.br</a>
+      <span>Desenvolvido por <a href="https://borgonove.tech" target="_blank" rel="noopener noreferrer">borgonove.tech</a></span>
+    </div>
   </footer>
 </body>
 </html>
