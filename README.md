@@ -4,7 +4,7 @@ Página de apresentação de provativa.com.br, com os botões que levam ao cadas
 app.provativa.com.br. O sistema fica em outro repositório, `provativa`.
 
 Quando uma etapa entrar no ar, atualize em `index.html` a lista "Da turma ao resultado" (use
-`class="estado ativo"` e "Disponível") e as respostas em "Dúvidas". Os arquivos de `assets/` ficam
+`class="estado ativo"` e "Disponível", ou `class="estado teste"` e "Em teste") e as respostas em "Dúvidas". Os arquivos de `assets/` ficam
 30 dias em cache: ao trocar um deles, mude também o nome.
 
 Site estático (HTML, imagens e fontes, sem JavaScript) servido por nginx em um contêiner Docker.
