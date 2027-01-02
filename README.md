@@ -7,6 +7,9 @@ Quando uma etapa entrar no ar, atualize em `index.html` a lista "Da turma ao res
 `class="estado ativo"` e "Disponível", ou `class="estado teste"` e "Em teste") e as respostas em "Dúvidas". Os arquivos de `assets/` ficam
 30 dias em cache: ao trocar um deles, mude também o nome.
 
+`privacidade.html` e `termos.html` abrem em `/privacidade` e `/termos`, os endereços que o sistema usa
+no cadastro. Ao mudar um texto de forma importante, troque a data e a versão no começo da página.
+
 Site estático (HTML, imagens e fontes, sem JavaScript) servido por nginx em um contêiner Docker.
 
 ## Subir pelo Dokploy
